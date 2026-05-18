@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ArenaCash — Protótipo Operação Bug Zero</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============================================================
+     App frame — sidebar esquerda + phone direito
+     ============================================================ -->
+<div class="app-frame">
+
+  <!-- ── Sidebar ────────────────────────────────────────────── -->
+  <aside class="proto-sidebar">
+
+    <!-- Brand -->
+    <div class="sidebar-brand">
+      <img src="../logo/product-arena-red.png" alt="Product Arena"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <span class="pa-text-logo" style="display:none">
+        <span style="color:#FF494C;font-weight:900">PRODUCT</span>
+        <span style="color:#333;font-weight:700"> ARENA</span>
+      </span>
+    </div>
+
+    <h1 class="sidebar-title">Operação Bug Zero</h1>
+    <p class="sidebar-squad">Squad Onboarding &amp; Ativação · Q2 2026</p>
+    <p class="sidebar-current" id="sidebar-current">Tela 1 de 3 — Depositar via PIX</p>
+
+    <!-- Step list -->
+    <div class="step-list">
+
+      <!-- Step 1 -->
+      <div class="step-item step-active" id="step-1">
+        <div class="step-lhs">
+          <div class="step-circle">1</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-info">
+          <div class="step-name">Depositar via PIX</div>
+          <div class="step-desc">Resolve Bug 1 (Android 14) + Bug 3 (saldo sem reflexo)</div>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="step-item" id="step-2">
+        <div class="step-lhs">
+          <div class="step-circle">2</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-info">
+          <div class="step-name">Catálogo de Produtos</div>
+          <div class="step-desc">Resolve Bug 2 (erro genérico ao clicar em Investir)</div>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="step-item" id="step-3">
+        <div class="step-lhs">
+          <div class="step-circle">3</div>
+        </div>
+        <div class="step-info">
+          <div class="step-name">Confirmação da Aplicação</div>
+          <div class="step-desc">US-06 do PRD · sucesso pós-primeira aplicação</div>
+        </div>
+      </div>
+
+    </div><!-- /step-list -->
+
+    <!-- Stats -->
+    <div class="sidebar-stats">
+      <div class="stat-row">
+        <span class="stat-key">Ativação Free (mar/26)</span>
+        <span class="stat-val stat-bad">22%</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-key">Meta pós-fix</span>
+        <span class="stat-val stat-good">≥ 30%</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-key">Tickets ativos</span>
+        <span class="stat-val">880</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-key">Ticket médio Q1</span>
+        <span class="stat-val">R$ 235</span>
+      </div>
+    </div>
+
+    <p class="sidebar-hint">💡 Clique em "Investir →" no CDB Inter para abrir o modal. LCI Bradesco mostra validação de saldo insuficiente.</p>
+
+  </aside><!-- /proto-sidebar -->
+
+  <!-- ── Phone ──────────────────────────────────────────────── -->
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="phone-viewport">
+
+        <!-- ================================================
+             TELA 1 — Depositar via PIX
+             Resolve Bug 1 (Android 14) + Bug 3 (saldo)
+             ================================================ -->
+        <div class="screen" id="screen-1">
+
+          <!-- Status bar (dark) -->
+          <div class="status-bar dark">
+            <span class="status-time">09:41</span>
+            <div class="status-icons">
+              <svg width="15" height="11" viewBox="0 0 15 11" fill="white"><rect x="0" y="7" width="3" height="4" rx=".5"/><rect x="4" y="4.5" width="3" height="6.5" rx=".5"/><rect x="8" y="2" width="3" height="9" rx=".5"/><rect x="12" y="0" width="3" height="11" rx=".5"/></svg>
+              <svg width="15" height="11" viewBox="0 0 24 18" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><path d="M1 6C5 2 10.3.5 12 .5s7 1.5 11 5.5"/><path d="M4.5 9.5C7.2 7 9.9 5.8 12 5.8s4.8 1.2 7.5 3.7"/><path d="M8.5 13C9.8 11.8 10.9 11 12 11s2.2.8 3.5 2"/><circle cx="12" cy="16.5" r="1.5" fill="white"/></svg>
+              <svg width="21" height="11" viewBox="0 0 21 11" fill="none"><rect x=".5" y=".5" width="17" height="10" rx="2" stroke="rgba(255,255,255,.6)"/><rect x="1.5" y="1.5" width="13" height="8" rx="1" fill="white"/><path d="M18.5 3.5v4" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+
+          <!-- App header -->
+          <div class="app-header dark-bg">
+            <button class="btn-back" id="back-s1">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <span class="header-title">Depositar</span>
+            <div class="header-spacer"></div>
+          </div>
+
+          <!-- Balance hero -->
+          <div class="balance-hero">
+            <div class="balance-label">Saldo disponível</div>
+            <div class="balance-value" id="s1-balance">R$ 0,00</div>
+          </div>
+
+          <!-- Body scroll -->
+          <div class="screen-body">
+
+            <!-- PA logo -->
+            <div class="pa-logo">
+              <img src="../logo/product-arena-red.png" alt="Product Arena" style="height:16px;opacity:.65"
+                   onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+              <span class="pa-logo-text" style="display:none"><span class="pa-product">PRODUCT </span><span class="pa-arena">ARENA</span></span>
+            </div>
+
+            <!-- ── FASE A: entrada de valor ────────────────── -->
+            <div id="s1-phase-entry">
+
+              <div class="section-label">Método de pagamento</div>
+
+              <div class="method-card">
+                <div class="method-icon-wrap">
+                  <!-- PIX icon simplificado -->
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+                  </svg>
+                </div>
+                <div class="method-info">
+                  <div class="method-name">PIX</div>
+                  <div class="method-sub">Instantâneo · sem tarifas</div>
+                </div>
+                <div class="method-check">
+                  <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 6 5 9 10 3"/></svg>
+                </div>
+              </div>
+
+              <div class="section-label">Valor</div>
+
+              <!-- Amount display (interactive) -->
+              <div class="amount-display" id="s1-amount-display">
+                <span class="amount-prefix">R$</span>
+                <span class="amount-value" id="s1-amt">0,00</span>
+              </div>
+
+              <!-- Numpad -->
+              <div class="numpad-grid">
+                <button class="nk" data-k="1">1</button>
+                <button class="nk" data-k="2">2</button>
+                <button class="nk" data-k="3">3</button>
+                <button class="nk" data-k="4">4</button>
+                <button class="nk" data-k="5">5</button>
+                <button class="nk" data-k="6">6</button>
+                <button class="nk" data-k="7">7</button>
+                <button class="nk" data-k="8">8</button>
+                <button class="nk" data-k="9">9</button>
+                <button class="nk nk-action" data-k="C">C</button>
+                <button class="nk" data-k="0">0</button>
+                <button class="nk nk-action" data-k="⌫">
+                  <svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4H8l-7 5 7 5h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><line x1="18" y1="9" x2="14" y2="13"/><line x1="14" y1="9" x2="18" y2="13"/></svg>
+                </button>
+              </div>
+
+              <div class="btn-wrap">
+                <button class="btn btn-primary btn-full" id="btn-gen-qr">Gerar QR Code</button>
+              </div>
+
+            </div><!-- /s1-phase-entry -->
+
+            <!-- ── FASE B: QR gerado ────────────────────────── -->
+            <div id="s1-phase-qr" hidden>
+
+              <div class="qr-wrap">
+                <div class="qr-frame">
+                  <svg width="148" height="148" viewBox="0 0 148 148" fill="none">
+                    <rect width="148" height="148" fill="white"/>
+                    <!-- Finder TL -->
+                    <rect x="8" y="8" width="38" height="38" rx="4" fill="#0A0A0A"/>
+                    <rect x="14" y="14" width="26" height="26" rx="2" fill="white"/>
+                    <rect x="20" y="20" width="14" height="14" rx="1" fill="#0A0A0A"/>
+                    <!-- Finder TR -->
+                    <rect x="102" y="8" width="38" height="38" rx="4" fill="#0A0A0A"/>
+                    <rect x="108" y="14" width="26" height="26" rx="2" fill="white"/>
+                    <rect x="114" y="20" width="14" height="14" rx="1" fill="#0A0A0A"/>
+                    <!-- Finder BL -->
+                    <rect x="8" y="102" width="38" height="38" rx="4" fill="#0A0A0A"/>
+                    <rect x="14" y="108" width="26" height="26" rx="2" fill="white"/>
+                    <rect x="20" y="114" width="14" height="14" rx="1" fill="#0A0A0A"/>
+                    <!-- Módulos de dados -->
+                    <rect x="54" y="8"   width="7" height="7" fill="#0A0A0A"/>
+                    <rect x="66" y="8"   width="7" height="7" fill="#0A0A0A"/>
+                    <rect x="78" y="8"   width="7" height="7" fill="#0A0A0A"/>
+                    <rect x="90" y="8"   width="7" height="7" fill="#0A0A0A"/>
+                    <rect x="54" y="20"  width="7" height="7" fill="#0A0A0A"/>
+                    <rect x="78" y="20"  width="7" height="7" fill="#0A0A0A"/>
+                    <rect x="66" y="32"  width="7" height="7" fill="#0A0A0A"/>
+                    <rect x="90" y="32"  width="7" height="7" fill="#0A0A0A"/>
+                    <rect x="54" y="44"  width="7" height="7" fill="#0A0A0A"/>
+                    <rect x="78" y="44"  width="7" height="7" fill="#0A0A0A"/>
+                    <rect x="8"  y="54"  width="7" height="7" fill="#0A0A0A"/>
+                    <rect x="20" y="54"  width="7" height="7" fill="#0A0A0A"/>
+                    <rect x="44" y="54"  width="7" height="7" fill="#0A0A0A"/>
+                    <rect x="66" y="54"  width="7" height="7" fill="#0A0A0A"/>
+                    <rect x="78" y="54"  width="7" height="7" fill="#0A0A0A"/>
+                    <rect x="102" y="54" width="7" height="7" fill="#0A0A0A"/>
+                    <rect x="126" y="54" width="7" height="7" fill="#0A0A0A"/>
+                    <rect x="8"  y="66"  width="7" height="7" fill="#0A0A0A"/>
+                    <rect x="32" y="66"  width="7" height="7" fill="#0A0A0A"/>
+                    <rect x="54" y="66"  width="7" height="7" fill="#0A0A0A"/>
+                    <rect x="66" y="66"  width="7" height="7" fill="#0A0A0A"/>
+                    <rect x="90" y="66"  width="7" height="7" fill="#0A0A0A"/>
+                    <rect x="114" y="66" width="7" height="7" fill="#0A0A0A"/>
+                    <rect x="8"  y="78"  width="7" height="7" fill="#0A0A0A"/>
+                    <rect x="20" y="78"  width="7" height="7" fill="#0A0A0A"/>
+                    <rect x="44" y="78"  width="7" height="7" fill="#0A0A0A"/>
+                    <rect x="66" y="78"  width="7" height="7" fill="#0A0A0A"/>
+                    <rect x="78" y="78"  width="7" height="7" fill="#0A0A0A"/>
+                    <rect x="102" y="78" width="7" height="7" fill="#0A0A0A"/>
+                    <rect x="133" y="78" width="7" height="7" fill="#0A0A0A"/>
+                    <rect x="8"  y="90"  width="7" height="7" fill="#0A0A0A"/>
+                    <rect x="32" y="90"  width="7" height="7" fill="#0A0A0A"/>
+                    <rect x="90" y="90"  width="7" height="7" fill="#0A0A0A"/>
+                    <rect x="114" y="90" width="7" height="7" fill="#0A0A0A"/>
+                    <rect x="126" y="90" width="7" height="7" fill="#0A0A0A"/>
+                    <rect x="54" y="102" width="7" height="7" fill="#0A0A0A"/>
+                    <rect x="78" y="102" width="7" height="7" fill="#0A0A0A"/>
+                    <rect x="102" y="102" width="7" height="7" fill="#0A0A0A"/>
+                    <rect x="133" y="102" width="7" height="7" fill="#0A0A0A"/>
+                    <rect x="54" y="114" width="7" height="7" fill="#0A0A0A"/>
+                    <rect x="66" y="114" width="7" height="7" fill="#0A0A0A"/>
+                    <rect x="102" y="114" width="7" height="7" fill="#0A0A0A"/>
+                    <rect x="126" y="114" width="7" height="7" fill="#0A0A0A"/>
+                    <rect x="133" y="114" width="7" height="7" fill="#0A0A0A"/>
+                    <rect x="54" y="126" width="7" height="7" fill="#0A0A0A"/>
+                    <rect x="78" y="126" width="7" height="7" fill="#0A0A0A"/>
+                    <rect x="102" y="126" width="7" height="7" fill="#0A0A0A"/>
+                    <rect x="54" y="133" width="7" height="7" fill="#0A0A0A"/>
+                    <rect x="78" y="133" width="7" height="7" fill="#0A0A0A"/>
+                    <rect x="102" y="133" width="7" height="7" fill="#0A0A0A"/>
+                    <rect x="126" y="133" width="7" height="7" fill="#0A0A0A"/>
+                    <rect x="133" y="133" width="7" height="7" fill="#0A0A0A"/>
+                  </svg>
+                </div>
+                <p class="qr-hint">Abra o app do seu banco e escaneie o código PIX</p>
+                <button class="btn btn-secondary" id="btn-copy-pix" style="height:40px;font-size:13px;padding:0 16px;">
+                  Copiar chave PIX
+                </button>
+              </div>
+
+              <!-- Status pill -->
+              <div class="status-pill processing" id="s1-status">
+                <div class="status-dot processing"></div>
+                <span class="status-pill-text">Depósito em processamento · saldo atualiza em até 5 min</span>
+              </div>
+
+              <!-- Continuar (aparece após confirmação) -->
+              <div class="btn-wrap" id="s1-continue" hidden>
+                <button class="btn btn-primary btn-full" id="btn-continue">Continuar para investir</button>
+              </div>
+
+            </div><!-- /s1-phase-qr -->
+
+          </div><!-- /screen-body -->
+
+          <!-- Bottom nav -->
+          <nav class="bottom-nav">
+            <div class="nav-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              <span>Home</span>
+            </div>
+            <div class="nav-item active">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+              <span>Investir</span>
+            </div>
+            <div class="nav-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+              <span>Carteira</span>
+            </div>
+            <div class="nav-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+              <span>Cripto</span>
+            </div>
+            <div class="nav-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span>Perfil</span>
+            </div>
+          </nav>
+
+        </div><!-- /screen-1 -->
+
+
+        <!-- ================================================
+             TELA 2 — Catálogo de Produtos
+             Resolve Bug 2 (erro genérico em Investir)
+             ================================================ -->
+        <div class="screen" id="screen-2" hidden>
+
+          <!-- Status bar -->
+          <div class="status-bar">
+            <span class="status-time">09:41</span>
+            <div class="status-icons">
+              <svg width="15" height="11" viewBox="0 0 15 11" fill="#141414"><rect x="0" y="7" width="3" height="4" rx=".5"/><rect x="4" y="4.5" width="3" height="6.5" rx=".5"/><rect x="8" y="2" width="3" height="9" rx=".5"/><rect x="12" y="0" width="3" height="11" rx=".5"/></svg>
+              <svg width="15" height="11" viewBox="0 0 24 18" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round"><path d="M1 6C5 2 10.3.5 12 .5s7 1.5 11 5.5"/><path d="M4.5 9.5C7.2 7 9.9 5.8 12 5.8s4.8 1.2 7.5 3.7"/><path d="M8.5 13C9.8 11.8 10.9 11 12 11s2.2.8 3.5 2"/><circle cx="12" cy="16.5" r="1.5" fill="#141414"/></svg>
+              <svg width="21" height="11" viewBox="0 0 21 11" fill="none"><rect x=".5" y=".5" width="17" height="10" rx="2" stroke="#141414"/><rect x="1.5" y="1.5" width="13" height="8" rx="1" fill="#141414"/><path d="M18.5 3.5v4" stroke="#141414" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+
+          <!-- App header -->
+          <div class="app-header">
+            <button class="btn-back" id="back-s2">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <span class="header-title">Investir</span>
+            <div class="header-spacer"></div>
+          </div>
+
+          <!-- PA logo -->
+          <div class="pa-logo">
+            <img src="../logo/product-arena-red.png" alt="Product Arena" style="height:16px;opacity:.65"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+            <span class="pa-logo-text" style="display:none"><span class="pa-product">PRODUCT </span><span class="pa-arena">ARENA</span></span>
+          </div>
+
+          <!-- Saldo disponível -->
+          <div class="balance-strip">
+            <span class="balance-strip-label">Saldo disponível</span>
+            <span class="balance-strip-val" id="s2-balance-val">R$ 0,00</span>
+          </div>
+          <div class="divider"></div>
+
+          <!-- Body -->
+          <div class="screen-body">
+
+            <!-- Filter tabs -->
+            <div class="filter-tabs">
+              <button class="filter-tab active" data-filter="todos">Todos</button>
+              <button class="filter-tab" data-filter="renda-fixa">Renda Fixa</button>
+              <button class="filter-tab" data-filter="tesouro">Tesouro</button>
+              <button class="filter-tab" data-filter="acoes">Ações</button>
+            </div>
+
+            <!-- Cards -->
+            <div class="invest-list">
+
+              <!-- CDB Inter -->
+              <div class="invest-card" data-cat="renda-fixa">
+                <div class="invest-card-top">
+                  <div>
+                    <div class="invest-name">CDB Inter</div>
+                    <div class="invest-bank">Banco Inter · 120% CDI</div>
+                  </div>
+                  <span class="invest-tag">Renda Fixa</span>
+                </div>
+                <div class="invest-rate">14,8% a.a.</div>
+                <div class="invest-rate-sub">Rendimento bruto estimado</div>
+                <div class="invest-card-footer">
+                  <div class="invest-meta">
+                    <div class="meta-item"><span class="meta-key">Mínimo</span><span class="meta-val">R$ 1</span></div>
+                    <div class="meta-item"><span class="meta-key">Liquidez</span><span class="meta-val">Diária</span></div>
+                  </div>
+                  <button class="invest-cta" id="ibtn-cdb-inter">Investir →</button>
+                </div>
+              </div>
+
+              <!-- LCI Bradesco -->
+              <div class="invest-card" data-cat="renda-fixa">
+                <div class="invest-card-top">
+                  <div>
+                    <div class="invest-name">LCI Bradesco</div>
+                    <div class="invest-bank">Bradesco · 90% CDI</div>
+                  </div>
+                  <span class="invest-tag ir-free">Isento IR</span>
+                </div>
+                <div class="invest-rate">11,1% a.a.</div>
+                <div class="invest-rate-sub">Rendimento líquido (isento de imposto)</div>
+                <div class="invest-card-footer">
+                  <div class="invest-meta">
+                    <div class="meta-item"><span class="meta-key">Mínimo</span><span class="meta-val">R$ 1.000</span></div>
+                    <div class="meta-item"><span class="meta-key">Vence em</span><span class="meta-val">17/08/2026</span></div>
+                  </div>
+                  <button class="invest-cta" id="ibtn-lci-brad">Investir →</button>
+                </div>
+              </div>
+
+              <!-- Tesouro IPCA+ -->
+              <div class="invest-card" data-cat="tesouro">
+                <div class="invest-card-top">
+                  <div>
+                    <div class="invest-name">Tesouro IPCA+</div>
+                    <div class="invest-bank">Tesouro Nacional · 2029</div>
+                  </div>
+                  <span class="invest-tag">Tesouro</span>
+                </div>
+                <div class="invest-rate">IPCA + 6,12% a.a.</div>
+                <div class="invest-rate-sub">Proteção contra inflação</div>
+                <div class="invest-card-footer">
+                  <div class="invest-meta">
+                    <div class="meta-item"><span class="meta-key">Mínimo</span><span class="meta-val">R$ 32,46</span></div>
+                    <div class="meta-item"><span class="meta-key">Vence em</span><span class="meta-val">15/08/2029</span></div>
+                  </div>
+                  <button class="invest-cta" id="ibtn-ipca-2029">Investir →</button>
+                </div>
+              </div>
+
+              <!-- CDB Nubank -->
+              <div class="invest-card" data-cat="renda-fixa">
+                <div class="invest-card-top">
+                  <div>
+                    <div class="invest-name">CDB Nubank</div>
+                    <div class="invest-bank">Nu Financeira · 115% CDI</div>
+                  </div>
+                  <span class="invest-tag">Renda Fixa</span>
+                </div>
+                <div class="invest-rate">14,2% a.a.</div>
+                <div class="invest-rate-sub">Rendimento bruto estimado</div>
+                <div class="invest-card-footer">
+                  <div class="invest-meta">
+                    <div class="meta-item"><span class="meta-key">Mínimo</span><span class="meta-val">R$ 1</span></div>
+                    <div class="meta-item"><span class="meta-key">Liquidez</span><span class="meta-val">Diária</span></div>
+                  </div>
+                  <button class="invest-cta" id="ibtn-cdb-nu">Investir →</button>
+                </div>
+              </div>
+
+              <div style="height:16px"></div>
+            </div><!-- /invest-list -->
+
+          </div><!-- /screen-body -->
+
+          <!-- Bottom nav -->
+          <nav class="bottom-nav">
+            <div class="nav-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              <span>Home</span>
+            </div>
+            <div class="nav-item active">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+              <span>Investir</span>
+            </div>
+            <div class="nav-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+              <span>Carteira</span>
+            </div>
+            <div class="nav-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+              <span>Cripto</span>
+            </div>
+            <div class="nav-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span>Perfil</span>
+            </div>
+          </nav>
+
+        </div><!-- /screen-2 -->
+
+
+        <!-- ================================================
+             TELA 3 — Confirmação da Aplicação
+             US-06 do PRD
+             ================================================ -->
+        <div class="screen" id="screen-3" hidden>
+
+          <!-- Status bar -->
+          <div class="status-bar">
+            <span class="status-time">09:41</span>
+            <div class="status-icons">
+              <svg width="15" height="11" viewBox="0 0 15 11" fill="#141414"><rect x="0" y="7" width="3" height="4" rx=".5"/><rect x="4" y="4.5" width="3" height="6.5" rx=".5"/><rect x="8" y="2" width="3" height="9" rx=".5"/><rect x="12" y="0" width="3" height="11" rx=".5"/></svg>
+              <svg width="15" height="11" viewBox="0 0 24 18" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round"><path d="M1 6C5 2 10.3.5 12 .5s7 1.5 11 5.5"/><path d="M4.5 9.5C7.2 7 9.9 5.8 12 5.8s4.8 1.2 7.5 3.7"/><path d="M8.5 13C9.8 11.8 10.9 11 12 11s2.2.8 3.5 2"/><circle cx="12" cy="16.5" r="1.5" fill="#141414"/></svg>
+              <svg width="21" height="11" viewBox="0 0 21 11" fill="none"><rect x=".5" y=".5" width="17" height="10" rx="2" stroke="#141414"/><rect x="1.5" y="1.5" width="13" height="8" rx="1" fill="#141414"/><path d="M18.5 3.5v4" stroke="#141414" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+
+          <!-- App header (sem back — tela de conclusão) -->
+          <div class="app-header">
+            <div class="header-spacer"></div>
+            <span class="header-title">Confirmação</span>
+            <div class="header-spacer"></div>
+          </div>
+
+          <!-- PA logo -->
+          <div class="pa-logo">
+            <img src="../logo/product-arena-red.png" alt="Product Arena" style="height:16px;opacity:.65"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+            <span class="pa-logo-text" style="display:none"><span class="pa-product">PRODUCT </span><span class="pa-arena">ARENA</span></span>
+          </div>
+
+          <!-- Confirmation body -->
+          <div class="screen-body confirm-body">
+
+            <!-- Ícone de sucesso -->
+            <div class="success-ring">
+              <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#1FA05B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="8 18 15 25 28 11"/>
+              </svg>
+            </div>
+
+            <!-- Título -->
+            <div class="confirm-heading">
+              <div class="confirm-title">Primeira aplicação feita!</div>
+              <p class="confirm-sub">Seu dinheiro está rendendo a partir de agora.</p>
+            </div>
+
+            <!-- Card de resumo -->
+            <div class="confirm-card">
+              <div class="confirm-row">
+                <span class="confirm-key">Produto</span>
+                <span class="confirm-val" id="c3-product">CDB Inter · 120% CDI</span>
+              </div>
+              <div class="confirm-row">
+                <span class="confirm-key">Valor investido</span>
+                <span class="confirm-val big" id="c3-valor">R$ 500,00</span>
+              </div>
+              <div class="confirm-row">
+                <span class="confirm-key">Rentabilidade</span>
+                <span class="confirm-val" id="c3-rate">14,8% a.a.</span>
+              </div>
+              <div class="confirm-row">
+                <span class="confirm-key">Rendimento est./mês</span>
+                <span class="confirm-val green" id="c3-monthly">+ R$ 6,17</span>
+              </div>
+              <div class="confirm-row">
+                <span class="confirm-key">Data e hora</span>
+                <span class="confirm-val" id="c3-date">17/05/2026 · 09:41</span>
+              </div>
+              <div class="confirm-row">
+                <span class="confirm-key">Nº da operação</span>
+                <span class="confirm-val mono" id="c3-opnum">OP-202605170941XX</span>
+              </div>
+            </div>
+
+            <!-- Status saldo -->
+            <div class="status-pill success" style="width:100%;margin:0">
+              <div class="status-dot success"></div>
+              <span class="status-pill-text" id="c3-remaining">Saldo restante: R$ 0,00 · aplicação processada</span>
+            </div>
+
+            <!-- Actions -->
+            <div class="confirm-actions">
+              <button class="btn btn-primary btn-full" id="btn-ver-carteira">Ver minha carteira</button>
+              <button class="btn-tertiary" id="btn-ver-extrato">Ver extrato completo</button>
+            </div>
+
+          </div><!-- /confirm-body -->
+
+          <!-- Bottom nav -->
+          <nav class="bottom-nav">
+            <div class="nav-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              <span>Home</span>
+            </div>
+            <div class="nav-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+              <span>Investir</span>
+            </div>
+            <div class="nav-item active">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+              <span>Carteira</span>
+            </div>
+            <div class="nav-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+              <span>Cripto</span>
+            </div>
+            <div class="nav-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span>Perfil</span>
+            </div>
+          </nav>
+
+        </div><!-- /screen-3 -->
+
+
+        <!-- ================================================
+             MODAL — Confirmar investimento (bottom sheet)
+             ================================================ -->
+        <div class="modal-overlay" id="modal-invest" hidden>
+          <div class="modal-backdrop" id="modal-backdrop"></div>
+          <div class="bottom-sheet">
+            <div class="sheet-handle"></div>
+
+            <div class="sheet-header">
+              <div>
+                <div class="sheet-title">Aplicar em <strong id="modal-product-name">CDB Inter</strong></div>
+                <div class="sheet-bank" id="modal-bank-sub">Banco Inter · 120% CDI</div>
+              </div>
+              <button class="sheet-close-btn" id="btn-modal-close">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
+            </div>
+
+            <div class="sheet-body">
+              <div class="sheet-meta-row">
+                <span>Saldo disponível</span>
+                <span style="font-weight:600;color:var(--n900);" id="modal-balance-val">R$ 0,00</span>
+              </div>
+              <div class="sheet-meta-row">
+                <span>Rentabilidade</span>
+                <span style="font-weight:600;color:var(--success);" id="modal-rate-val">14,8% a.a.</span>
+              </div>
+              <div class="sheet-meta-row">
+                <span>Mínimo</span>
+                <span style="font-weight:600;" id="modal-min-val">R$ 1</span>
+              </div>
+
+              <div class="input-group" style="margin-top:16px">
+                <label class="input-label">Valor da aplicação</label>
+                <div class="input-field" style="border-color:var(--n300);gap:8px">
+                  <span class="input-prefix">R$</span>
+                  <input
+                    type="number"
+                    id="modal-amt-input"
+                    value="500.00"
+                    min="0"
+                    step="0.01"
+                    style="border:none;background:transparent;font-size:18px;font-weight:600;color:var(--n900);width:100%;outline:none;font-variant-numeric:tabular-nums;"
+                  >
+                </div>
+                <span class="field-error" id="modal-error" hidden></span>
+              </div>
+            </div>
+
+            <div class="sheet-footer">
+              <button class="btn btn-primary btn-full" id="btn-confirm-invest">Confirmar aplicação</button>
+            </div>
+          </div><!-- /bottom-sheet -->
+        </div><!-- /modal-invest -->
+
+        <!-- Toast container (dentro do phone para ficar sobreposto) -->
+        <div id="toast-container"></div>
+
+      </div><!-- /phone-viewport -->
+    </div><!-- /phone -->
+  </div><!-- /phone-wrap -->
+
+</div><!-- /app-frame -->
+
+<script src="script.js"></script>
+</body>
+</html>
